@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aisha's Shoes - Home</title>
+  
+  <!-- Google Fonts for luxury feel -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ---------- Global Styles ---------- */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100%;
+      overflow-x: hidden;
+      color: #fff;
+      background: linear-gradient(120deg, #1f1c2c, #928dab, #2c1f3e, #6b537a);
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    main {
+      flex: 1 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---------- Animated Stars Background ---------- */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: gold;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% {opacity: 0.3; transform: scale(1);}
+      50% {opacity: 1; transform: scale(1.5);}
+      100% {opacity: 0.3; transform: scale(1);}
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      font-family: 'Playfair Display', serif;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+
+    nav {
+      margin-left: 40px;
+    }
+
+    nav a {
+      color: gold;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1em;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* ---------- Circular Animated Logo ---------- */
+    .logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.7);
+      border: 3px solid gold;
+      animation: logoSpin 8s linear infinite, logoGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes logoSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes logoGlow {
+      0% { box-shadow: 0 0 10px gold; }
+      100% { box-shadow: 0 0 25px gold; }
+    }
+
+    /* ---------- Hero Section / Categories ---------- */
+    .hero {
+      padding: 50px 20px;
+      text-align: center;
+      background: rgba(0,0,0,0.5);
+      border-radius: 20px;
+      margin: 40px auto;
+      max-width: 1200px;
+      backdrop-filter: blur(5px);
+    }
+
+    /* ---------- Marquee Effect ---------- */
+    .marquee-container {
+      overflow: hidden;
+      white-space: nowrap;
+      box-sizing: border-box;
+      margin-bottom: 30px;
+    }
+
+    .marquee {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeAnim 10s linear infinite;
+      font-size: 3em;
+      font-family: 'Playfair Display', serif;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    }
+
+    @keyframes marqueeAnim {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .category-box {
+      background: rgba(255,255,255,0.1);
+      color: gold;
+      flex: 0 0 200px;
+      padding: 15px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .category-box:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+
+    .category-box img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .category-box h2 {
+      margin-top: 0;
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+
+    .category-box a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 20px;
+      background: gold;
+      color: black;
+      font-weight: bold;
+      border-radius: 25px;
+      text-decoration: none;
+    }
+
+    .category-box a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    /* ---------- Features Section ---------- */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 50px 20px;
+      gap: 25px;
+    }
+
+    .feature-box {
+      background: rgba(255,255,255,0.1);
+      color: gold;
+      flex: 1 1 250px;
+      max-width: 300px;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+
+    .feature-box h3 {
+      margin-top: 0;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+    }
+
+    .feature-box p {
+      font-size: 1.1em;
+      line-height: 1.5;
+    }
+
+    .feature-box .shop-now-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 25px;
+      background: gold;
+      color: black;
+      font-weight: bold;
+      border-radius: 25px;
+      text-decoration: none;
+    }
+
+    .feature-box .shop-now-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: rgba(0,0,0,0.7);
+      padding: 25px 40px;
+      text-align: center;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.5);
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 16px;
+      font-weight: bold;
+      font-style: italic;
+      color: gold;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media(max-width: 768px) {
+      .categories {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .header-right {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ---------- Stars Background ---------- -->
+  <div class="stars"></div>
+  <script>
+    const starContainer = document.querySelector('.stars');
+    for(let i=0; i<100; i++){
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = Math.random()*100 + '%';
+      star.style.left = Math.random()*100 + '%';
+      star.style.width = star.style.height = Math.random()*3 + 1 + 'px';
+      star.style.animationDuration = (Math.random()*3 + 2) + 's';
+      starContainer.appendChild(star);
+    }
+  </script>
+
+  <!-- ---------- Header ---------- -->
+  <header>
+    <h1>Aisha's Shoes</h1>
+    <div class="header-right">
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="product.html">Product</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <img src="Shoes logo.png" alt="Aisha's Shoes Logo" class="logo">
+    </div>
+  </header>
+
+  <!-- ---------- Hero Section / Categories ---------- -->
+  <main>
+    <section class="hero">
+      <!-- Marquee Heading -->
+      <div class="marquee-container">
+        <h1 class="marquee">product Category</h1>
+      </div>
+
+      <!-- Top Categories including Kids -->
+      <div class="categories">
+        <div class="category-box">
+          <img src="men.jpg" alt="Men's Shoes">
+          <h2>Men</h2>
+          <a href="product.html?category=men">Explore</a>
+        </div>
+        <div class="category-box">
+          <img src="women.jpg" alt="Women's Shoes">
+          <h2>Women</h2>
+          <a href="product.html?category=women">Explore</a>
+        </div>
+        <div class="category-box">
+          <img src="kids.jpg" alt="Kids' Shoes">
+          <h2>Kids</h2>
+          <a href="product.html?category=kids">Explore</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="feature-box">
+        <h3>Premium Quality</h3>
+        <p>Our shoes are crafted with the finest materials to ensure comfort and durability for every step.</p>
+        <a href="product.html" class="shop-now-btn">Explore</a>
+      </div>
+      <div class="feature-box">
+        <h3>Latest Trends</h3>
+        <p>Stay ahead in style with our exclusive collection of trendy and fashionable shoes for all occasions.</p>
+        <a href="product.html" class="shop-now-btn">Explore</a>
+      </div>
+      <div class="feature-box">
+        <h3>Fast Delivery</h3>
+        <p>Get your favorite shoes delivered to your doorstep quickly and securely, no matter where you are.</p>
+        <a href="contact.html" class="shop-now-btn">Contact Us</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Aisha's Shoes. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
