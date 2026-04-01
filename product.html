@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aisha's Shoes - Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  height: 100%;
+  overflow-x: hidden;
+  color: #fff;
+  background: linear-gradient(120deg, #1f1c2c, #928dab, #2c1f3e, #6b537a);
+  background-size: 400% 400%;
+  animation: gradientBG 20s ease infinite;
+}
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+header {
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  padding: 15px 20px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+header h1 {
+  margin: 5px 0;
+  font-size: 2em;
+  font-family: 'Playfair Display', serif;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: white;
+}
+marquee {
+  color: #fff;
+  background: crimson;
+  font-weight: bold;
+  padding: 8px 0;
+  font-size: 1.1em;
+  letter-spacing: 1px;
+}
+nav a {
+  color: gold;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+nav a:hover { color: #fff; }
+
+.content {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  z-index: 2;
+  position: relative;
+}
+
+h1.marquee {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: gold;
+  font-size: 2.5em;
+  margin-bottom: 30px;
+}
+
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.category-buttons button {
+  background: gold;
+  color: black;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.category-buttons button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px gold;
+}
+
+.images-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.product {
+  /* changed flex-basis from 45% (2 per row) to 30% (3 per row) */
+  flex: 0 1 30%;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  text-align: center;
+  padding: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+.product:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+.product img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.product .name {
+  margin-top: 10px;
+  font-weight: bold;
+}
+.product .price {
+  color: gold;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.buy-now {
+  background: gold;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.buy-now:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px gold;
+}
+
+footer {
+  background: rgba(0,0,0,0.7);
+  text-align: center;
+  padding: 15px;
+  color: gold;
+  font-weight: bold;
+}
+
+/* Order Form */
+#orderFormContainer {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+#orderFormBox {
+  background: #fff;
+  color: #000;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 600px;
+  position: relative;
+}
+#orderFormBox h2 {
+  text-align: center;
+  color: crimson;
+}
+#orderFormBox input, #orderFormBox select, #orderFormBox textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+}
+#orderFormBox button {
+  background: gold;
+  color: black;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+#orderFormBox button:hover {
+  background: orange;
+}
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 25px;
+  color: #333;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>Aisha's Shoes</h1>
+  <marquee>🎉 Mega Sale - Up to 50% OFF on All Shoes! 🎉 Shop Now and Save Big! 👟👠</marquee>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="product.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="content">
+    <h1 class="marquee">Our Products</h1>
+    <div class="category-buttons">
+      <button onclick="toggleImages('mens')">Men's Shoes</button>
+      <button onclick="toggleImages('womens')">Women's Shoes</button>
+      <button onclick="toggleImages('kids')">Kids' Shoes</button>
+    </div>
+
+    <!-- Men's Shoes -->
+    <div class="images-row" id="mens">
+      <div class="product"><img src="Elegant leather sneakers.jpg"><div class="name">Elegant leather sneakers</div><div class="price">Rs. 1800</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Durable running shoes.jpg"><div class="name">Durable running shoes</div><div class="price">Rs. 1900</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Classic loafers for a formal look.jpg"><div class="name">Classic loafers</div><div class="price">Rs. 2000</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Lightweight sports shoes.jpg"><div class="name">Lightweight sports shoes</div><div class="price">Rs. 2100</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Stylish boots made from genuine leather.jpg"><div class="name">Stylish leather boots</div><div class="price">Rs. 2200</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Comfortable slip-ons for daily wear.jpg"><div class="name">Comfortable slip-ons for daily wear</div><div class="price">Rs. 2150</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="High-top sneakers.jpg"><div class="name">High-top sneakers</div><div class="price">Rs. 3500</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Water-resistant outdoor shoes.jpg"><div class="name">Water-resistant outdoor shoes</div><div class="price">Rs. 1800</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Sleek leather dress shoes.jpg"><div class="name">Sleek leather dress shoes</div><div class="price">Rs. 2999</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Flexible gym shoes.jpg"><div class="name">Flexible gym shoes</div><div class="price">Rs. 2350</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Casual canvas shoes.jpg"><div class="name">Casual canvas shoes</div><div class="price">Rs. 1850</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Premium suede loafers.jpg"><div class="name">Premium suede loafers</div><div class="price">Rs. 1999</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Sporty shoes with anti-slip soles.jpg"><div class="name">Sporty shoes with anti-slip soles</div><div class="price">Rs. 2100</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Minimalist sneakers with lightweight feel.jpg"><div class="name">Minimalist sneakers with lightweight feel</div><div class="price">Rs. 1550</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Leather sandals with padded straps.jpg"><div class="name">Leather sandals with padded straps</div><div class="price">Rs. 1500</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Trail running shoes.jpg"><div class="name">Trail running shoes</div><div class="price">Rs. 1800</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Classic oxford shoes for office.jpg"><div class="name">Classic oxford shoes for office</div><div class="price">Rs. 1600</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="Fashion sneakers with vibrant colors.jpg"><div class="name">Fashion sneakers with vibrant colors</div><div class="price">Rs. 2500</div><button class="buy-now">Buy Now</button></div>
+
+
+    </div>
+
+
+    <!-- Women's Shoes -->
+    <div class="images-row" id="womens" style="display:none;">
+      <div class="product"><img src="women1.jpg"><div class="name">Elegant heels</div><div class="price">Rs. 2000</div><button class="buy-now">Buy Now</button></div>
+      <div class="product"><img src="women2.jpg"><div class="name">Soft floral sandals</div><div class="price">Rs. 2100</div><button class="buy-now">Buy Now</button></div>
+      <div class="product"><img src="women3.jpg"><div class="name">Trendy White Sneakers</div><div class="price">Rs. 2200</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women4.jpg"><div class="name">Classic Ballet Flats</div><div class="price">Rs. 2000</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women5.jpg"><div class="name">Comfortable Loafers</div><div class="price">Rs. 2100</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women6.jpg"><div class="name">Stylish Ankle Boots</div><div class="price">Rs. 2800</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women7.jpg"><div class="name">Sparkling Party Pumps</div><div class="price">Rs. 2600</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women8.jpg"><div class="name">Casual Slip-On Sneakers</div><div class="price">Rs. 2000</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women9.jpg"><div class="name">Suede Kitten Heels</div><div class="price">Rs. 2400</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women10.jpg"><div class="name">Strappy Evening Sandals</div><div class="price">Rs. 2700</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women11.jpg"><div class="name">Wedge Sandals</div><div class="price">Rs. 2200</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women12.jpg"><div class="name">Pointed Toe Flats</div><div class="price">Rs. 2100</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women13.jpg"><div class="name">Leather Espadrilles</div><div class="price">Rs. 2300</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women14.jpg"><div class="name">Lace-Up Oxford Shoes</div><div class="price">Rs. 2500</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women15.jpg"><div class="name">Metallic Stilettos</div><div class="price">Rs. 2800</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women16.jpg"><div class="name">Platform Sandals</div><div class="price">Rs. 2600</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women17.jpg"><div class="name">Elegant Court Shoes</div><div class="price">Rs. 2400</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="women18.jpg"><div class="name">Comfy Slip-On Loafers</div><div class="price">Rs. 2200</div><button class="buy-now">Buy Now</button></div>
+</div>
+
+    <!-- Kids' Shoes -->
+    <div class="images-row" id="kids" style="display:none;">
+      <div class="product"><img src="kid1.jpg"><div class="name">Colorful sneakers</div><div class="price">Rs. 1200</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid2.jpg"><div class="name">School shoes</div><div class="price">Rs. 1300</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid3.jpg"><div class="name">Sports shoes</div><div class="price">Rs. 1350</div><button class="buy-now">Buy Now</button></div>
+
+
+      <div class="product"><img src="kid4.jpg"><div class="name">High-Top Trainers</div><div class="price">Rs. 1700</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid5.jpg"><div class="name">Leather School Shoes</div><div class="price">Rs. 1800</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid6.jpg"><div class="name">Velcro Strap Sneakers</div><div class="price">Rs. 1600</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid7.jpg"><div class="name">Outdoor Adventure Shoes</div><div class="price">Rs. 1750</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid8.jpg"><div class="name">Flexible Gym Shoes</div><div class="price">Rs. 1500</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid9.jpg"><div class="name">Waterproof Sports Shoes</div><div class="price">Rs. 1850</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid10.jpg"><div class="name">Classic Loafers</div><div class="price">Rs. 1650</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid11.jpg"><div class="name">Cute Ballet Flats</div><div class="price">Rs. 1500</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid12.jpg"><div class="name">Glitter Party Shoes</div><div class="price">Rs. 1700</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid13.jpg"><div class="name">Velcro Strap Sandals</div><div class="price">Rs. 1600</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid14.jpg"><div class="name">Comfy Sneakers</div><div class="price">Rs. 1550</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid15.jpg"><div class="name">Mary Jane Shoes</div><div class="price">Rs. 1650</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid16.jpg"><div class="name">Strappy Summer Sandals</div><div class="price">Rs. 1600</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid17.jpg"><div class="name">Lightweight Running Shoes</div><div class="price">Rs. 1700</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid18.jpg"><div class="name">Classic Loafers</div><div class="price">Rs. 1500</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid19.jpg"><div class="name">High-Top Sneakers</div><div class="price">Rs. 1750</div><button class="buy-now">Buy Now</button></div>
+
+      <div class="product"><img src="kid20.jpg"><div class="name">Soft Slip-On Shoes</div><div class="price">Rs. 1550</div><button class="buy-now">Buy Now</button></div>
+
+    </div>
+  </div>
+</main>
+
+<!-- Order Form -->
+<div id="orderFormContainer">
+  <div id="orderFormBox">
+    <span class="close-btn" onclick="closeForm()">&times;</span>
+    <h2>Order Form</h2>
+    <form id="orderForm">
+      <label>Full Name:</label>
+      <input type="text" name="name" required>
+      <label>Email:</label>
+      <input type="email" name="email" required>
+      <label>Phone:</label>
+      <input type="text" name="phone" required>
+      <label>Address:</label>
+      <textarea name="address" rows="2" required></textarea>
+      <label>Product:</label>
+      <input type="text" id="selectedProduct" name="product" readonly>
+      <label>Size:</label>
+      <select name="size">
+        <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+      </select>
+      <label>Payment Method:</label>
+      <select name="payment">
+        <option>Cash on Delivery</option>
+        <option>Bank Transfer</option>
+        <option>EasyPaisa / JazzCash</option>
+      </select>
+      <button type="submit">Submit Order</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 Aisha's Shoes. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleImages(category) {
+  ['mens','womens','kids'].forEach(c => document.getElementById(c).style.display='none');
+  document.getElementById(category).style.display='flex';
+}
+document.addEventListener('click', e => {
+  if(e.target.classList.contains('buy-now')) {
+    const productName = e.target.parentElement.querySelector('.name').innerText;
+    document.getElementById('selectedProduct').value = productName;
+    document.getElementById('orderFormContainer').style.display = 'flex';
+  }
+});
+function closeForm() {
+  document.getElementById('orderFormContainer').style.display = 'none';
+}
+document.getElementById('orderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  alert('Thank you for your order! We will contact you soon.');
+  closeForm();
+});
+</script>
+</body>
+</html>
